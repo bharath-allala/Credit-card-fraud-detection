@@ -1,0 +1,21 @@
+# Data (large / redistributable only under Kaggle's terms — see README for how to get it)
+data/*.csv
+
+# NOTE: models/*.pkl is intentionally NOT ignored — Streamlit Cloud needs it at deploy time.
+# If your model files grow large, consider Git LFS instead of excluding them outright.
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Streamlit
+.streamlit/secrets.toml
