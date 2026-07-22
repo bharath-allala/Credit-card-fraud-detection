@@ -22,6 +22,10 @@ Minimize false positives
 Improve customer trust
 Assist fraud analysts with high-risk transaction detection
 
+🚀 Live Demo
+
+Streamlit App: https://credit-card-fraud-detection-we7urenrapptgr5m9xxerm7.streamlit.app/
+
 ## Project structure
 
 ```
