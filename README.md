@@ -1,7 +1,26 @@
 # 💳 Credit Card Fraud Detection
 
-An end-to-end machine learning pipeline for detecting fraudulent credit card transactions
-in a highly imbalanced dataset (~0.17% fraud), with a Streamlit app for interactive scoring.
+An end-to-end Machine Learning project for detecting fraudulent credit card transactions using advanced classification techniques on a highly imbalanced dataset (~0.17% fraud).
+
+The project includes data preprocessing, exploratory data analysis, feature engineering, handling class imbalance, model comparison, threshold optimization, and a Streamlit web application for real-time fraud prediction.
+
+📌 Project Overview
+
+Financial fraud causes billions of dollars in losses every year. Since fraudulent transactions represent only 0.17% of all transactions, traditional accuracy is not a reliable evaluation metric.
+
+This project builds a production-ready fraud detection system capable of identifying suspicious transactions while minimizing false alarms.
+
+🎯 Business Problem
+
+The objective is to detect fraudulent transactions before they are approved while reducing unnecessary alerts for legitimate customers.
+
+Business Benefits
+
+Reduce financial losses
+Detect fraud in real time
+Minimize false positives
+Improve customer trust
+Assist fraud analysts with high-risk transaction detection
 
 ## Project structure
 
@@ -42,51 +61,6 @@ This project uses the [Kaggle Credit Card Fraud Detection dataset](https://www.k
 (or a stratified sample of it). Download `creditcard.csv` and place it at `data/creditcard.csv`.
 It isn't committed to this repo due to size and Kaggle's redistribution terms.
 
-## Running locally
-
-```bash
-# 1. Clone and set up environment
-git clone <your-repo-url>
-cd fraud-detection-project
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-# 2. Add data
-#    Place creditcard.csv in data/
-
-# 3. Run the notebook to train the model and generate models/*.pkl
-jupyter notebook notebooks/fraud_detection_pipeline.ipynb
-#    (Run all cells — this creates models/model.pkl, models/scaler.pkl, models/metadata.json)
-
-# 4. Launch the Streamlit app
-streamlit run app.py
-```
-
-## Deploying to Streamlit Community Cloud
-
-1. Push this repo to GitHub (see below) — make sure `models/model.pkl`,
-   `models/scaler.pkl`, and `models/metadata.json` are committed, since the app
-   loads them directly and Streamlit Cloud won't run the notebook for you.
-2. Go to [share.streamlit.io](https://share.streamlit.io), sign in with GitHub.
-3. Click **New app**, select this repository and branch, set the main file path to `app.py`.
-4. Deploy. Streamlit Cloud installs `requirements.txt` automatically.
-
-## Pushing to GitHub
-
-```bash
-cd fraud-detection-project
-git init
-git add .
-git commit -m "Initial commit: fraud detection pipeline + Streamlit app"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-git push -u origin main
-```
-
-If `models/model.pkl` is small (a few MB, as with the Random Forest here), a normal
-`git add` is fine. If you swap in a much larger model later, consider
-[Git LFS](https://git-lfs.com/) for binary files.
-
 ## Results (on the stratified sample used for this project)
 
 | Model | PR-AUC | Precision (fraud) | Recall (fraud) | F1 |
@@ -100,12 +74,14 @@ Random Forest was selected as the deployed model for its precision/recall balanc
 it raises far fewer false alarms while still catching most fraud. The exact tradeoff
 is adjustable at inference time via the threshold slider in the Streamlit app.
 
-## Next steps / ideas to extend this
+| Category            | Tools                 |
+| ------------------- | --------------------- |
+| Language            | Python                |
+| Data Analysis       | Pandas, NumPy         |
+| Visualization       | Matplotlib, Seaborn   |
+| Machine Learning    | Scikit-learn, XGBoost |
+| Imbalanced Learning | SMOTE                 |
+| Deployment          | Streamlit             |
+| Model Serialization | Joblib                |
+| Version Control     | Git, GitHub           |
 
-- Cross-validate with `StratifiedKFold` for a more robust estimate (only ~100 fraud
-  cases total means a single split has real variance)
-- Add SHAP explainability so each flagged transaction comes with a "why"
-- Try an unsupervised angle (Isolation Forest / autoencoder trained only on legit data)
-- Calibrate probabilities (`CalibratedClassifierCV`) if you want the fraud score to
-  double as a real risk percentage
-- Add authentication / rate limiting before exposing this publicly with real data
