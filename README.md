@@ -88,4 +88,3 @@ is adjustable at inference time via the threshold slider in the Streamlit app.
 | Deployment          | Streamlit             |
 | Model Serialization | Joblib                |
 | Version Control     | Git, GitHub           |
-
